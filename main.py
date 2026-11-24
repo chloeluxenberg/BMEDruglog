@@ -1,5 +1,5 @@
 from storage import load_data, save_data
-from users  import (create_user, select_user)
+from users  import create_user, select_user
 from medications import add_medication, list_medications
 from reminders import show_reminders
 from otc import lookup_otc
@@ -16,7 +16,7 @@ def main():
         print('3. Add medication')
         print('4. View medications')
         print('5. View reminder schedule')
-        print('6. OTC lookup (coming soon)')
+        print('6. OTC medication lookup')
         print('7. Exit')
         choice = input('Choose an option: ').strip()
         if choice == '1':
@@ -38,7 +38,10 @@ def main():
             else:
                 show_reminders(data, current_user)
         elif choice == '6':
-            lookup_otc()
+            if current_user is None:
+                print("Please select a user first.")
+            else:
+                lookup_otc(data, current_user)
         elif choice == '7':
             print('Goodbye!')
             break
