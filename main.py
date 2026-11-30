@@ -1,13 +1,16 @@
 from storage import load_data, save_data
-from users  import create_user, select_user
+from users  import create_user, select_user, delete_user
 from medications import add_medication, list_medications
-from reminders import show_reminders
+from reminders import show_reminders, start_reminders
 from otc import lookup_otc
 
 
 def main():
     data = load_data()
     current_user = None
+
+    start_reminders(data)
+
     while True:
         print('\n=== MEDICATION TRACKER ===')
         print('Current user:', data['users'][current_user]['name'] if current_user else 'None')
@@ -17,7 +20,8 @@ def main():
         print('4. View medications')
         print('5. View reminder schedule')
         print('6. OTC medication lookup')
-        print('7. Exit')
+        print('7. Delete user')
+        print('8.Quit')
         choice = input('Choose an option: ').strip()
         if choice == '1':
             create_user(data)
@@ -42,7 +46,15 @@ def main():
                 print("Please select a user first.")
             else:
                 lookup_otc(data, current_user)
-        elif choice == '7':
+        elif choice == "7":
+            deleted_user = delete_user(data)
+
+            if deleted_user is not None:
+                if current_user == deleted_user:
+                    current_user = None
+
+                save_data(data)
+        elif choice == '8':
             print('Goodbye!')
             break
         else:

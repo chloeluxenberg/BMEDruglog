@@ -81,3 +81,41 @@ def select_user(data):
 
     return selected_id
 
+
+def delete_user(data):
+    if not data["users"]:
+        print("No users available to delete.")
+        return None
+
+    user_ids = list(data["users"].keys())
+
+    print("\nSelect a user to delete:")
+
+    for i, user_id in enumerate(user_ids, start=1):
+        print(f"{i}. {data['users'][user_id]['name']}")
+
+    try:
+        choice = int(input("Enter user number: "))
+
+        if choice < 1 or choice > len(user_ids):
+            print("Invalid selection.")
+            return None
+
+    except ValueError:
+        print("Please enter a valid number.")
+        return None
+
+    user_id = user_ids[choice - 1]
+    name = data["users"][user_id]["name"]
+
+    confirm = input(f"Are you sure you want to delete {name}? (y/n): ")
+
+    if confirm.lower() == "y":
+        del data["users"][user_id]
+        print(f"{name} has been deleted.")
+        return user_id
+
+    else:
+        print("Deletion cancelled.")
+        return None
+
