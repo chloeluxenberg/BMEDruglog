@@ -119,3 +119,37 @@ def delete_user(data):
         print("Deletion cancelled.")
         return None
 
+def create_user_gui(data, name, age, weight, allergies, conditions):
+
+    user_id = str(uuid.uuid4())
+
+    new_user = {
+        "name": name.strip(),
+        "age": age.strip(),
+        "weight_kg": weight.strip(),
+        "allergies": [
+            a.strip() for a in allergies.split(",")
+            if a.strip()
+        ],
+        "medical_conditions": conditions.strip(),
+        "medications": []
+    }
+
+    data["users"][user_id] = new_user
+
+    save_data(data)
+
+    return user_id
+
+
+def delete_user_gui(data, user_id):
+
+    if user_id not in data["users"]:
+        return False
+
+    del data["users"][user_id]
+
+    save_data(data)
+
+    return True
+
