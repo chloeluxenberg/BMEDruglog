@@ -22,11 +22,19 @@ def medication_popup(user_name, med_name, dose, scheduled_time):
         f"Scheduled time: {scheduled_time}"
     )
 
-    popup_path = Path(__file__).with_name("popup.py")
+    popup_path = Path(__file__).resolve().with_name("popup.py")
+    pythonw_path = Path(sys.executable).with_name("pythonw.exe")
 
-    subprocess.Popen([sys.executable, str(popup_path), message])
+    try:
+        subprocess.Popen(
+            [str(pythonw_path), str(popup_path), message]
+        )
+
+    except Exception as e:
+        print(f"Popup error: {e}")
 
 def monitor_reminders(data):
+
     sent_reminders= set()
     last_date= None
 
@@ -34,6 +42,7 @@ def monitor_reminders(data):
         now=datetime.now()
         current_time=now.strftime("%H:%M")
         current_date=now.date()
+
 
         if current_date!= last_date:
             sent_reminders.clear()
@@ -58,6 +67,7 @@ def monitor_reminders(data):
                         and reminder_key not in sent_reminders
 
                     ):
+
                         medication_popup(
                             user["name"],
                             med["name"],

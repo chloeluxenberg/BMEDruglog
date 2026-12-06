@@ -1,0 +1,98 @@
+{
+    "users": {
+        "68794f95": {
+            "name": "Chloe Luxenberg",
+            "medications": []
+        },
+        "35eb8327": {
+            "name": "Lily Cushman",
+            "medications": [
+                {
+                    "id": "3499e323",
+                    "name": "med1",
+                    "dose": "10mg",
+                    "times": [
+                        "12:00"
+                    ],
+                    "active": true
+                }
+            ]
+        },
+        "efa38bb0": {
+            "name": "Eden",
+            "medications": []
+        },
+        "d9d43ed9-ec76-473f-bf72-baa3a2025b72": {
+            "name": "Chloe",
+            "age": "21",
+            "weight_kg": "52",
+            "allergies": [
+                "N/a"
+            ],
+            "medical_conditions": "N/a",
+            "medications": [
+                {
+                    "id": "d7a24ba9",
+                    "name": "testmed4",
+                    "dose": "20mg",
+                    "times": [
+                        "14:00"
+                    ],
+                    "active": true
+                },
+                {
+                    "id": "bf062416",
+                    "name": "remindertest2",
+                    "dose": "20mg",
+                    "times": [
+                        "11:56"
+                    ],
+                    "active": true
+                },
+                {
+                    "id": "e10b6076",
+                    "name": "remindertest2",
+                    "dose": "10mg",
+                    "times": [
+                        "12:11"
+                    ],
+                    "active": true
+                },
+                {
+                    "id": "2804bc45",
+                    "name": "remindertest4",
+                    "dose": "10mg",
+                    "times": [],
+                    "active": true
+                },
+                {
+                    "id": "bcd8edc2",
+                    "name": "medicationtest4",
+                    "dose": "2mg",
+                    "times": [
+                        "12:21"
+                    ],
+                    "active": true
+                },
+                {
+                    "id": "6df7ba7a",
+                    "name": "remindertst5",
+                    "dose": "10mg",
+                    "times": [
+                        "12:26"
+                    ],
+                    "active": true
+                },
+                {
+                    "id": "e9c087e5",
+                    "name": "medtest6",
+                    "dose": "10mg",
+                    "times": [
+                        "12:30"
+                    ],
+                    "active": true
+                }
+            ]
+        }
+    }
+}
